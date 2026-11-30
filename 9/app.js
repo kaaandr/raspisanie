@@ -12,8 +12,6 @@ const TYPES0={
   other:{label:'Прочее',bg:'#F1EFE9',fg:'#33322D',bd:'#CFCBC0',style:'solid',weight:600,stripes:false,dur:30}
 };
 const TORDER=['lesson','extra','meal','road','hw','self','sport','other'];
-const L=[[540,580],[595,635],[655,695],[715,755],[775,815],[830,870],[880,920]];
-const BRK=[635,655], LUNCH=[815,830];
 const KEY='school-week-9';
 const TRAY=[['lesson','Урок'],['extra','Кружок'],['meal','Обед'],['road','Дорога в лицей'],['road','Дорога домой'],['hw','Домашнее задание'],['self','Самоподготовка'],['sport','Секция'],['other','Репетитор']];
 const BAG='<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v9a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"></path><path d="M9 5V4a3 3 0 0 1 6 0v1"></path><path d="M8 14h8v3"></path></svg>';
@@ -28,32 +26,93 @@ function preset(name){
   const blocks=[];
   const add=(day,s,e,type,title,room,paid)=>blocks.push({id:nid(),day,start:s,end:e,type,title,room:room||'',paid:!!paid,note:'',bg:null,fg:null});
   let title='Неделя ученика', sub='2026/27 учебный год';
-  if(name==='4.3'){
-    sub='Класс 4.3 · 2026/27 учебный год';
-    const P={
-      mon:[['lesson','Разговоры о важном'],['lesson','Математика'],['lesson','Русский язык'],['lesson','Литература'],['lesson','Физкультура'],['extra','Орлята']],
-      tue:[['lesson','Русский язык'],['lesson','Математика'],['lesson','Окружающий мир'],['lesson','ИЗО'],['lesson','Английский язык'],['extra','Орлята']],
-      wed:[['lesson','Математика'],['lesson','Литература'],['lesson','Русский язык'],['lesson','Физкультура (бассейн)'],['lesson','ОРКСЭ'],['extra','Функциональная грамотность']],
-      thu:[['lesson','Математика'],['lesson','Русский язык'],['lesson','Литература'],['lesson','Английский язык'],['extra','Логика и алгоритмика'],['extra','Занимательная математика',1]],
-      fri:[['lesson','Музыка'],['lesson','Русский язык'],['lesson','Окружающий мир'],['lesson','Литература'],['lesson','Труд'],['extra','Речевой навигатор',1],['extra','Занимательная информатика']]
-    };
-    for(const d in P){P[d].forEach((x,i)=>add(d,L[i][0],L[i][1],x[0],x[1],'',x[2]));add(d,BRK[0],BRK[1],'meal','Завтрак');add(d,LUNCH[0],LUNCH[1],'meal','Обед');}
-  } else if(name==='9.4'){
-    sub='Класс 9.4 · 2026/27 учебный год';
-    const P={
-      mon:[['Разговоры о важном'],['Русский язык'],['История'],['Физика'],['Химия'],['Алгебра'],['География']],
-      tue:[['Биология'],['Физика'],['Геометрия'],['Алгебра'],['География'],['Информатика'],['Физкультура']],
-      wed:[['Обществознание'],['Химия'],['Английский язык'],['Вероятность и статистика'],['Физкультура'],['Литература']],
-      thu:[['Геометрия'],['Английский язык'],['Алгебра'],['История'],['Русский язык'],['ОБЗР'],['Литература']],
-      fri:[['Русский язык'],['Литература'],['Английский язык'],['Биология'],['Труд'],['Физика'],['Информатика']]
-    };
-    add('wed',510,540,'lesson','ИИ и информационная безопасность');
-    add('thu',930,970,'lesson','Россия — мои горизонты');
-
-    for(const d in P){P[d].forEach((x,i)=>add(d,L[i][0],L[i][1],'lesson',x[0],x[1]));add(d,LUNCH[0],LUNCH[1],'meal','Обед');}
+  const schedules = {
+    '4.3': [
+      ["mon",540,580,"lesson","«Разговоры о важном»","",false],
+      ["tue",540,580,"lesson","Русский язык","",false],
+      ["wed",540,580,"lesson","Математика","",false],
+      ["thu",540,580,"lesson","Математика","",false],
+      ["fri",540,580,"lesson","Музыка","",false],
+      ["mon",595,635,"lesson","Математика","",false],
+      ["tue",595,635,"lesson","Математика","",false],
+      ["wed",595,635,"lesson","Русский язык","",false],
+      ["thu",595,635,"lesson","Русский язык","",false],
+      ["fri",595,635,"lesson","Русский язык","",false],
+      ["mon",655,695,"lesson","Русский язык","",false],
+      ["tue",655,695,"lesson","Окружающий мир","",false],
+      ["wed",655,695,"lesson","Английский язык","",false],
+      ["thu",655,695,"lesson","Литература","",false],
+      ["fri",655,695,"lesson","Окружающий мир","",false],
+      ["mon",715,755,"lesson","Литература","",false],
+      ["tue",715,755,"lesson","Физкультура (Бассейн)","",false],
+      ["wed",715,755,"lesson","Физкультура","",false],
+      ["thu",715,755,"lesson","Труд","",false],
+      ["fri",715,755,"lesson","Литература","",false],
+      ["mon",775,815,"lesson","ОРКСЭ","",false],
+      ["tue",775,815,"lesson","ИЗО","",false],
+      ["wed",775,815,"lesson","Литература","",false],
+      ["thu",775,815,"lesson","Английский язык","",false],
+      ["fri",775,815,"lesson","Алгоритмика","",false],
+      ["mon",830,870,"extra","Орлята","",false],
+      ["tue",830,870,"extra","Орлята","",false],
+      ["wed",830,870,"extra","Функциональная грамотность","",false],
+      ["thu",830,870,"extra","Занимательная математика","",true],
+      ["fri",830,870,"extra","Речевой навигатор","",true],
+      ["fri",880,920,"extra","Занимательная информатика","",false]
+    ],
+    '9.4': [
+      ["wed",500,530,"lesson","ИИ и ИБ","",false],
+      ["mon",540,580,"lesson","Разговоры о важном","",false],
+      ["tue",540,580,"lesson","Алгебра","",false],
+      ["wed",540,580,"lesson","Физическая культура","",false],
+      ["thu",540,580,"lesson","Иностранный язык (англ)","",false],
+      ["fri",540,580,"lesson","Биология","",false],
+      ["mon",595,635,"lesson","Физическая культура","",false],
+      ["tue",595,635,"lesson","Вероятность и статистика","",false],
+      ["wed",595,635,"lesson","Иностранный язык (англ)","",false],
+      ["thu",595,635,"lesson","Русский язык","",false],
+      ["fri",595,635,"lesson","История","",false],
+      ["mon",655,695,"lesson","Алгебра","",false],
+      ["tue",655,695,"lesson","Иностранный язык (англ)","",false],
+      ["wed",655,695,"lesson","Физика","",false],
+      ["thu",655,695,"lesson","Алгебра","",false],
+      ["fri",655,695,"lesson","Литература","",false],
+      ["mon",715,755,"lesson","Геометрия","",false],
+      ["tue",715,755,"lesson","Геометрия","",false],
+      ["wed",715,755,"lesson","География","",false],
+      ["thu",715,755,"lesson","Химия","",false],
+      ["fri",715,755,"lesson","Обществознание","",false],
+      ["mon",775,815,"lesson","Химия","",false],
+      ["tue",775,815,"lesson","Информатика","",false],
+      ["wed",775,815,"lesson","Русский язык","",false],
+      ["thu",775,815,"lesson","ОБЗР","",false],
+      ["fri",775,815,"lesson","Физика","",false],
+      ["mon",830,870,"lesson","Литература","",false],
+      ["tue",830,870,"lesson","Физика","",false],
+      ["wed",830,870,"lesson","Литература","",false],
+      ["thu",830,870,"lesson","География","",false],
+      ["fri",830,870,"lesson","Труд (технология)","",false],
+      ["mon",880,920,"lesson","Информатика","",false],
+      ["tue",880,920,"lesson","Биология","",false],
+      ["wed",880,920,"lesson","История","",false],
+      ["fri",880,920,"lesson","Русский язык","",false],
+      ["thu",880,920,"lesson","Россия - мои горизонты","",false]
+    ]
+  };
+  if (schedules[name]) {
+    sub='Класс '+name+' · 2026/27 учебный год';
+    schedules[name].forEach(event=>add(...event));
+    for (const [day] of DAYS.slice(0,5)) {
+      const school = blocks.filter(block=>block.day===day);
+      const first = Math.min(...school.map(block=>block.start));
+      const last = Math.max(...school.map(block=>block.end));
+      if (name==='4.3') add(day,635,655,'meal','Завтрак');
+      add(day,815,830,'meal','Обед');
+      add(day,first-25,first-5,'road','Дорога в лицей');
+      add(day,last,last+20,'road','Дорога домой');
+    }
   }
-  if(name!=='empty'){ ['mon','tue','wed','thu','fri'].forEach(d=>{const last=Math.max(...blocks.filter(b=>b.day===d).map(b=>b.end));const first=Math.min(...blocks.filter(b=>b.day===d).map(b=>b.start));add(d,first-25,first-5,'road','Дорога в лицей');add(d,last,last+20,'road','Дорога домой');}); }
-  return {v:1,title,sub,font:'Manrope',from:8,to:21,days,types:JSON.parse(JSON.stringify(TYPES0)),blocks};
+  return {v:1,title,sub,font:'Manrope',from:name==='9.4'?7:8,to:21,days,types:JSON.parse(JSON.stringify(TYPES0)),blocks};
 }
 
 /* ---------- state ---------- */
