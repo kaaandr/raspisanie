@@ -2,30 +2,248 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Школьная неделя · 4.3</title>
+<meta name="description" content="Конструктор расписания на неделю для родителей, 4.3 класс">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Неделя 4.3">
 <meta name="robots" content="noindex, nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; base-uri 'none'; form-action 'none'">
-<title>Расписание класса 4.3</title>
-<link rel="stylesheet" href="../schedule.css">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://kaaandr.goatcounter.com; connect-src https://kaaandr.goatcounter.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<style>html:not(.top-ok) body{display:none!important}</style>
+<script src="../guard.js"></script>
+<script data-goatcounter="https://kaaandr.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" crossorigin="anonymous" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}img{max-width:100%}[hidden]{display:none!important}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&family=Nunito:wght@500;600;700;800&family=PT+Sans:wght@400;700&family=Unbounded:wght@600;700&display=swap">
+<style id="appcss">
+/* Layout: toolbar over a time-grid board (time axis + one column per day); editor slides in from the right, bottom sheet on phones */
+:root{
+  --bg:#F6F5F1; --panel:#FFFFFF; --col:#FFFFFF; --ink:#1D1C19; --muted:#66655E; --line:#E4E1D8; --grid:rgba(40,40,30,.08);
+  --accent:#14305A; --accent-ink:#FFFFFF; --accent-soft:#E3EAF5; --danger:#B3261E; --hover:#F0EEE8; --shadow:0 10px 30px rgba(20,25,40,.14);
+  --f-display:'Unbounded','Manrope',system-ui,sans-serif; --f-body:'Manrope',system-ui,sans-serif;
+  --ppm:1.15px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#141518; --panel:#1E1F23; --col:#1A1B1F; --ink:#ECEBE6; --muted:#A3A198; --line:#33343A; --grid:rgba(255,255,255,.07);
+  --accent:#A9C2EE; --accent-ink:#0E1A2E; --accent-soft:#25324A; --danger:#F08A80; --hover:#26272C; --shadow:0 10px 30px rgba(0,0,0,.5); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141518; --panel:#1E1F23; --col:#1A1B1F; --ink:#ECEBE6; --muted:#A3A198; --line:#33343A; --grid:rgba(255,255,255,.07);
+  --accent:#A9C2EE; --accent-ink:#0E1A2E; --accent-soft:#25324A; --danger:#F08A80; --hover:#26272C; --shadow:0 10px 30px rgba(0,0,0,.5); color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:14px;margin:0}
+.wrap{padding-inline:16px;padding-block:16px 40px;max-width:1700px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between}
+.titles{display:flex;flex-direction:column;gap:6px;min-width:0}
+#title{margin:0;font-family:var(--f-display);font-weight:700;font-size:clamp(26px,3.4vw,40px);line-height:1.05;color:var(--accent);text-wrap:balance;outline:none;border-radius:6px}
+#subtitle{font-size:15px;font-weight:500;color:var(--muted);outline:none;border-radius:6px}
+#title:hover,#subtitle:hover{background:var(--hover)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;font-weight:500;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:14px;height:14px;border-radius:4px;border:1.5px solid;display:inline-block}
+
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 13px;border-radius:9px;border:1px solid var(--line);background:var(--panel);font-weight:600;font-size:13px;white-space:nowrap}
+.btn:hover{background:var(--hover)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn svg{width:16px;height:16px;flex:none}
+.sep{width:1px;height:24px;background:var(--line)}
+.hint{font-size:12.5px;color:var(--muted)}
+#saved{font-size:12px;color:var(--muted);margin-left:auto}
+
+.tip{display:flex;gap:12px;align-items:flex-start;background:var(--accent-soft);border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.5}
+.tip b{font-weight:700}
+.tip .x{margin-left:auto;background:none;border:0;padding:4px;color:var(--muted)}
+
+.scroll{overflow-x:auto;border-radius:14px;border:1px solid var(--line);background:var(--panel)}
+.board{display:grid;min-width:max-content;padding:10px 10px 14px 0}
+.dhead{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:6px;padding:8px 10px;margin:0 4px 8px;border-radius:9px;background:var(--bg);font-family:var(--f-display);font-weight:700;font-size:14px}
+.dhead .x{margin-left:auto;border:0;background:none;color:var(--muted);padding:2px;border-radius:5px;opacity:0;transition:opacity .15s}
+.dhead:hover .x,.dhead .x:focus-visible{opacity:1}
+.adddays{display:flex;flex-direction:column;gap:6px;padding:0 6px}
+.addday{height:30px;border-radius:8px;border:1.5px dashed var(--line);background:none;color:var(--muted);font-weight:600;font-size:12.5px;padding:0 10px;white-space:nowrap}
+.addday:hover{border-color:var(--accent);color:var(--accent)}
+.axis{position:relative}
+.axis span{position:absolute;right:8px;transform:translateY(-7px);font-size:11px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.col{position:relative;margin:0 4px;border-radius:10px;background:var(--col);background-image:repeating-linear-gradient(to bottom,var(--grid) 0 1px,transparent 1px calc(var(--ppm)*60));cursor:copy;touch-action:pan-y}
+.addhint{position:absolute;left:3px;right:3px;height:22px;border-radius:7px;border:1.5px dashed var(--accent);color:var(--accent);background:var(--accent-soft);display:flex;align-items:center;gap:6px;padding:0 8px;font-size:11.5px;font-weight:700;pointer-events:none;z-index:1}
+
+.blk{position:absolute;left:3px;right:3px;border-radius:7px;border-width:1.5px;overflow:hidden;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;z-index:2;display:flex}
+.blk.sel{box-shadow:0 0 0 2.5px var(--accent);z-index:4}
+.blk.drag{opacity:.9;box-shadow:var(--shadow);cursor:grabbing;z-index:6}
+.blk.ghost{opacity:.7;outline:2px dashed var(--accent);z-index:6;pointer-events:none}
+.bc{flex:1;min-width:0;padding:3px 8px;display:flex;flex-direction:column;justify-content:center;gap:1px}
+.bt{font-size:12.5px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bt.bwrap{white-space:normal}
+.bm{font-size:11px;font-weight:500;line-height:1.25;display:flex;align-items:center;gap:6px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.bm .cab{margin-left:auto}
+.bm .cab i{display:inline-block;width:26px;border-bottom:1px solid currentColor;height:9px;margin-left:3px}
+.bn{font-size:10.5px;font-weight:500;line-height:1.2;display:flex;gap:5px;align-items:flex-start}
+.bn svg{flex:none;margin-top:1px}
+.blk.compact .bc{flex-direction:row;align-items:center;justify-content:flex-start;gap:6px;padding:0 7px}
+.blk.compact .bt{font-size:11px}
+.blk.compact .bm{font-size:10.5px}
+.rub{display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;border-radius:50%;background:#F4C430;border:1px solid #A9820F;color:#3E2E00;font-size:10px;font-weight:800;line-height:1;flex:none;vertical-align:-2px;margin-left:5px}
+.h{position:absolute;left:0;right:0;height:7px;cursor:ns-resize;z-index:3}
+.h-top{top:-1px}.h-bot{bottom:-1px}
+.tools{position:absolute;top:2px;right:2px;display:none;gap:2px;z-index:4}
+.blk:hover .tools,.blk.sel .tools{display:flex}
+.blk.drag .tools{display:none}
+.tools button{width:22px;height:22px;border-radius:6px;border:0;background:rgba(255,255,255,.92);color:#1D1C19;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:11px;box-shadow:0 1px 3px rgba(0,0,0,.15);padding:0}
+.tools button:hover{background:#fff}
+.tools button.on{background:#F4C430;color:#3E2E00}
+
+.ed{position:fixed;top:0;right:0;bottom:0;width:min(380px,100%);background:var(--panel);border-left:1px solid var(--line);box-shadow:var(--shadow);z-index:50;display:flex;flex-direction:column;transform:translateX(105%);transition:transform .2s ease;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.ed.open{transform:none}
+.ed header{display:flex;align-items:center;gap:10px;padding:16px 18px 10px;font-family:var(--f-display);font-weight:700;font-size:16px}
+.ed header button{margin-left:auto;border:0;background:none;padding:6px;border-radius:8px;color:var(--muted)}
+.ed .body{overflow-y:auto;padding:4px 18px 18px;display:flex;flex-direction:column;gap:14px}
+.f{display:flex;flex-direction:column;gap:6px}
+.f>label,.lbl{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.inp{height:38px;border-radius:9px;border:1px solid var(--line);background:var(--bg);padding:0 11px;width:100%;min-width:0}
+textarea.inp{height:auto;min-height:64px;padding:9px 11px;resize:vertical;line-height:1.4}
+.row{display:flex;gap:10px}
+.row>*{flex:1;min-width:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 10px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);font-size:12.5px;font-weight:600}
+.chip.on{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.toggle{display:flex;align-items:center;gap:10px;font-weight:600;font-size:13.5px;cursor:pointer}
+.toggle input{width:18px;height:18px;accent-color:var(--accent)}
+.colors{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.colors label{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600}
+input[type=color]{width:36px;height:30px;border:1px solid var(--line);border-radius:7px;padding:2px;background:var(--bg)}
+.linkbtn{border:0;background:none;color:var(--accent);font-weight:600;font-size:12.5px;padding:0}
+.danger{color:var(--danger)}
+.foot{display:flex;gap:8px;padding:12px 18px;border-top:1px solid var(--line)}
+
+.trow{display:grid;grid-template-columns:1fr auto;gap:8px;padding:12px;border-radius:11px;border:1px solid var(--line);background:var(--bg)}
+.trow .prev{grid-column:1/-1;height:28px;border-radius:7px;display:flex;align-items:center;padding:0 10px;font-size:12px;border-width:1.5px}
+.trow .opts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;font-size:12.5px;font-weight:600}
+.trow .opts label{display:flex;align-items:center;gap:6px}
+.trow select{height:30px;border-radius:7px;border:1px solid var(--line);background:var(--panel);padding:0 6px}
+
+.trayw{display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:14px;border:1px dashed var(--line);background:var(--panel)}
+.tray{display:flex;flex-wrap:wrap;gap:8px}
+.tcard{position:relative;width:172px;height:44px;border-radius:7px;border-width:1.5px;display:flex;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;overflow:hidden}
+.tcard:hover{box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.newghost{position:fixed;width:170px;border-radius:7px;border-width:1.5px;display:flex;pointer-events:none;z-index:90;opacity:.85;box-shadow:var(--shadow);overflow:hidden}
+.banner{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 14px;border-radius:12px;background:#FFF4D6;color:#4A3600;font-size:13px;font-weight:600}
+.banner .btn{height:32px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(20px);opacity:0;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:10px;font-size:13px;font-weight:600;display:flex;gap:12px;align-items:center;z-index:80;transition:all .2s;max-width:calc(100% - 32px)}
+.toast.show{opacity:1;transform:translateX(-50%)}
+.toast button{border:0;background:none;color:inherit;text-decoration:underline;font-weight:700}
+.modal{position:fixed;inset:0;background:rgba(10,12,18,.45);z-index:70;display:flex;align-items:center;justify-content:center;padding:16px}
+.modal .card{background:var(--panel);border-radius:14px;padding:20px;max-width:420px;width:100%;display:flex;flex-direction:column;gap:14px;box-shadow:var(--shadow)}
+.modal h3{margin:0;font-family:var(--f-display);font-size:17px}
+.modal p{margin:0;line-height:1.5;color:var(--muted)}
+@media (max-width:640px){
+  .ed{top:auto;width:100%;height:82%;border-left:0;border-top:1px solid var(--line);border-radius:16px 16px 0 0;transform:translateY(105%)}
+  .ed.open{transform:none}
+  #saved{margin-left:0;width:100%}
+}
+@media (prefers-reduced-motion:reduce){.ed,.toast,.dhead .x{transition:none}}
+</style>
+
 </head>
 <body>
-<main>
-<a class="back" href="../">Все классы</a>
-<h1>Расписание класса 4.3</h1>
-<div class="schedule" tabindex="0" role="region" aria-label="Недельное расписание">
-<table>
-<thead><tr><th scope="col">Урок и время</th><th scope="col">Понедельник</th><th scope="col">Вторник</th><th scope="col">Среда</th><th scope="col">Четверг</th><th scope="col">Пятница</th></tr></thead>
-<tbody>
-<tr><th scope="row">1<span>09:00-09:40</span></th><td>«Разговоры о важном»</td><td>Русский язык</td><td>Математика</td><td>Математика</td><td>Музыка</td></tr>
-<tr><th scope="row">2<span>09:55-10:35</span></th><td>Математика</td><td>Математика</td><td>Русский язык</td><td>Русский язык</td><td>Русский язык</td></tr>
-<tr><th scope="row">3<span>10:55-11:35</span></th><td>Русский язык</td><td>Окружающий мир</td><td>Английский язык</td><td>Литература</td><td>Окружающий мир</td></tr>
-<tr><th scope="row">4<span>11:55-12:35</span></th><td>Литература</td><td>Физкультура (Бассейн)</td><td>Физкультура</td><td>Труд</td><td>Литература</td></tr>
-<tr><th scope="row">5<span>12:55-13:35</span></th><td>ОРКСЭ</td><td>ИЗО</td><td>Литература</td><td>Английский язык</td><td>Алгоритмика</td></tr>
-<tr><th scope="row">6<span>13:50-14:30</span></th><td>Орлята</td><td>Орлята</td><td>Функциональная грамотность</td><td>Занимательная математика</td><td>Речевой навигатор</td></tr>
-<tr><th scope="row">7<span>14:40-15:20</span></th><td class="empty"><span aria-label="Нет занятия">·</span></td><td class="empty"><span aria-label="Нет занятия">·</span></td><td class="empty"><span aria-label="Нет занятия">·</span></td><td class="empty"><span aria-label="Нет занятия">·</span></td><td>Занимательная информатика</td></tr>
-</tbody>
-</table>
+<div class="wrap">
+  <div class="top">
+    <div class="titles">
+      <h1 id="title" contenteditable="plaintext-only" spellcheck="false"></h1>
+      <div id="subtitle" contenteditable="plaintext-only" spellcheck="false"></div>
+    </div>
+    <div class="legend" id="legend"></div>
+  </div>
+
+  <div class="bar">
+    <button class="btn" id="undo" title="Отменить (Ctrl+Z)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"></path><path d="M4 9h11a5 5 0 0 1 0 10h-3"></path></svg>Отменить</button>
+    <button class="btn" id="redo" title="Вернуть (Ctrl+Shift+Z)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 14 5-5-5-5"></path><path d="M20 9H9a5 5 0 0 0 0 10h3"></path></svg>Вернуть</button>
+    <span class="sep"></span>
+    <button class="btn" id="btnTypes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r="2.5"></circle><circle cx="6.5" cy="12.5" r="2.5"></circle><circle cx="17.5" cy="15.5" r="2.5"></circle><path d="M8.5 21h7"></path></svg>Типы и оформление</button>
+    <button class="btn" id="btnPreset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"></rect><path d="M3 9h18M8 2v4M16 2v4"></path></svg>Шаблон класса</button>
+    <span class="sep"></span>
+    <button class="btn primary" id="btnPrint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"></path><rect x="3" y="9" width="18" height="8" rx="2"></rect><path d="M6 14h12v7H6z"></path></svg>Печать A3 / PDF</button>
+    <button class="btn" id="btnPoster"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M5 21h14"></path></svg>Скачать плакат</button>
+    <button class="btn" id="btnSave"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M5 21h14"></path></svg>Сохранить в файл</button>
+    <label class="btn" for="fileIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V9"></path><path d="m7 14 5-5 5 5"></path><path d="M5 3h14"></path></svg>Открыть файл</label>
+    <input type="file" id="fileIn" accept=".json,application/json" hidden>
+    <span id="saved"></span>
+  </div>
+
+  <div class="tip" id="tip">
+    <div><b>Как пользоваться.</b> Наведите на пустое место в дне и нажмите — появится новое занятие. Плашку можно тащить мышью (время меняется само), тянуть за верхний или нижний край, а <b>правой кнопкой</b> — перетащить копию в другой день. Готовые карточки (дорога, кружок, секция, домашка) лежат под сеткой — их тоже можно перетащить. Клик по плашке открывает настройки: тип, название, кабинет, платность, что взять с собой, цвет. Всё сохраняется в этом браузере; для другого устройства используйте «Сохранить в файл». «Печать A3 / PDF» — в окне печати выберите A3, альбомную ориентацию и включите фон.</div>
+    <button class="x" id="tipX" aria-label="Скрыть подсказку"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
+  </div>
+
+  <div class="banner" id="banner" hidden><span id="bannerText"></span><button class="btn" id="bannerSave">Сохранить в файл</button><button class="btn" id="bannerLater">Позже</button></div>
+  <div class="scroll"><div class="board" id="board"></div></div>
+  <div class="trayw"><div class="lbl">Карточки — перетащите в нужный день и время, или нажмите, чтобы добавить</div><div class="tray" id="tray"></div></div>
+  <div class="hint">Шаг времени — 5 минут. Delete удаляет выбранную плашку, Esc закрывает настройки. Сайт считает посещения без cookies и без сбора личных данных.</div>
 </div>
-</main>
+
+<aside class="ed" id="ed" aria-label="Настройки занятия">
+  <header><span id="edHead">Занятие</span><button id="edClose" aria-label="Закрыть"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"></path></svg></button></header>
+  <div class="body">
+    <div class="f"><span class="lbl">Тип</span><div class="chips" id="edTypes"></div></div>
+    <div class="f"><label for="edTitle">Название</label><input class="inp" id="edTitle" autocomplete="off"></div>
+    <div class="row">
+      <div class="f"><label for="edStart">Начало</label><input class="inp" id="edStart" type="time" step="300"></div>
+      <div class="f"><label for="edEnd">Конец</label><input class="inp" id="edEnd" type="time" step="300"></div>
+    </div>
+    <div class="row">
+      <div class="f"><label for="edRoom">Кабинет</label><input class="inp" id="edRoom" autocomplete="off" placeholder="например, 314"></div>
+      <div class="f" style="justify-content:flex-end"><label class="toggle" for="edPaid"><input type="checkbox" id="edPaid"><span class="rub" style="margin:0">₽</span>Платное</label></div>
+    </div>
+    <div class="f"><label for="edNote">Что взять с собой</label><textarea class="inp" id="edNote" placeholder="например: форма, кроссовки, вода"></textarea></div>
+    <div class="f"><span class="lbl">Цвет этой плашки</span>
+      <div class="colors">
+        <label for="edBg"><input type="color" id="edBg">Фон</label>
+        <label for="edFg"><input type="color" id="edFg">Текст</label>
+        <button class="linkbtn" id="edColorReset">Как у типа</button>
+      </div>
+    </div>
+    <div class="f"><span class="lbl">Скопировать в день</span><div class="chips" id="edCopy"></div></div>
+  </div>
+  <div class="foot">
+    <button class="btn" id="edDup">Дублировать</button>
+    <button class="btn danger" id="edDel">Удалить</button>
+  </div>
+</aside>
+
+<aside class="ed" id="tp" aria-label="Типы и оформление">
+  <header><span>Типы и оформление</span><button id="tpClose" aria-label="Закрыть"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"></path></svg></button></header>
+  <div class="body">
+    <div class="row">
+      <div class="f"><label for="tpFont">Шрифт</label><select class="inp" id="tpFont"><option>Manrope</option><option>PT Sans</option><option>Nunito</option><option>Golos Text</option></select></div>
+    </div>
+    <div class="row">
+      <div class="f"><label for="tpFrom">День с</label><select class="inp" id="tpFrom"></select></div>
+      <div class="f"><label for="tpTo">до</label><select class="inp" id="tpTo"></select></div>
+    </div>
+    <div class="lbl">Шаблоны типов</div>
+    <div id="tpList" style="display:flex;flex-direction:column;gap:10px"></div>
+    <button class="linkbtn" id="tpReset" style="align-self:flex-start">Вернуть стандартные цвета типов</button>
+  </div>
+</aside>
+
+<div class="modal" id="presetModal" hidden>
+  <div class="card">
+    <h3>Шаблон класса</h3>
+    <p>Шаблон заменит текущее расписание. Если передумаете, нажмите «Отменить».</p>
+    <div class="chips" id="presetChips"></div>
+    <div style="display:flex;justify-content:flex-end"><button class="btn" id="presetCancel">Закрыть</button></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"><span id="toastText"></span><button id="toastUndo" hidden>Отменить</button></div>
+
+<script src="app.js"></script>
+
 </body>
 </html>
